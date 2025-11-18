@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ucapan Ulang Tahun</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: pink;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 100px;
+      font-size: 50px;
+      color: #fff;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .falling {
+      position: fixed;
+      top: -50px;
+      font-size: 40px;
+      animation: fall 6s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(120vh); opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgm" autoplay loop>
+    <source src="brunomars.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>happyy urr dayy anak kecill!!</h1>
+
+  <script>
+    const emojis = ["🎂", "🌸", "🎈"]; // kue, bunga, balon
+
+    function createFallingEmoji() {
+      const emoji = document.createElement("div");
+      emoji.classList.add("falling");
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.remove();
+      }, 7000);
+    }
+
+    setInterval(createFallingEmoji, 300);
+  </script>
+
+  
+
+  <!-- Tombol Play Musik -->
+<button id="playMusic" style="position:fixed; top:20px; right:20px; padding:12px 20px; font-size:16px; background:white; border:none; border-radius:10px; cursor:pointer; box-shadow:0 0 10px rgba(0,0,0,0.3);">🔊 Play Musik</button>
+
+<!-- Tombol Pesan -->
+  <button id="openCard" style="position:fixed; bottom:30px; right:30px; padding:15px 25px; font-size:18px; background:white; border:none; border-radius:10px; cursor:pointer; box-shadow:0 0 10px rgba(0,0,0,0.3);">💌 Pesan</button>
+
+  <!-- Kartu Ucapan -->
+  <div id="card" style="position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; width:300px; padding:20px; border-radius:15px; box-shadow:0 0 20px rgba(0,0,0,0.3); display:none; font-size:20px;">
+    <p>hari ini kamu ulang tahun ya? selamat bertambah usia, sehat selalu dan panjang umur yaaa, kamu harus bisa menjadi pribadi yang lebih baikk lagi dari kemarin, intinya doa terbaik buat kamuu. semoga di umur yang sekarang semesta berpihak ya sama kamu, semoga bisa dapetin hal yang selama ini kamu perjuangin, semoga selalu bahagia dan semoga itu selamanya. my best wishes for u. 💖</p>
+    <button id="closeCard" style="padding:10px 20px; margin-top:10px; border:none; background:pink; color:white; border-radius:10px; cursor:pointer;">Tutup</button>
+  </div>
+
+  <script>
+    
+
+    // Tombol pesanan / Kartu
+    const openBtn = document.getElementById('openCard');
+    const closeBtn = document.getElementById('closeCard');
+    const card = document.getElementById('card');
+
+    openBtn.onclick = () => {
+      card.style.display = 'block';
+    };
+    closeBtn.onclick = () => {
+      card.style.display = 'none';
+    };
+  </script>
+
+  <script>
+    // Autoplay fix for some browsers
+    const bgm = document.getElementById('bgm');
+    document.addEventListener('click', () => {
+      bgm.muted = false;
+      bgm.play().catch(()=>{});
+    }, { once: true });
+  </script>
+
+  <script>
+    // Tombol Play Musik
+    const playBtn = document.getElementById('playMusic');
+    playBtn.onclick = () => {
+      bgm.muted = false;
+      bgm.play();
+    };
+  </script>
+
+</body>
+</html>
